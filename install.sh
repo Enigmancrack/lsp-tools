@@ -17,8 +17,9 @@ mkdir -p "$BIN" "$DATA" "$CONF"
 echo "== client =="
 cp "$ROOT/daemon/lsp-diag.ts" "$ROOT/daemon/lsp-daemon.ts" "$ROOT/daemon/package.json" "$DATA/"
 [ -f "$ROOT/daemon/package-lock.json" ] && cp "$ROOT/daemon/package-lock.json" "$DATA/"
+[ -f "$ROOT/daemon/bun.lock" ] && cp "$ROOT/daemon/bun.lock" "$DATA/"
 chmod +x "$DATA/lsp-diag.ts" "$DATA/lsp-daemon.ts"
-( cd "$DATA" && bun install --frozen-lockfile >/dev/null 2>&1 || bun install >/dev/null )
+( cd "$DATA" && bun install >/dev/null )
 ln -sf "$DATA/lsp-diag.ts" "$BIN/lsp-diag"
 
 echo "== registry =="
