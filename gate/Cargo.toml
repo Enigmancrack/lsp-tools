@@ -1,0 +1,22 @@
+[package]
+name = "lsp-gate"
+version = "1.0.0"
+edition = "2021"
+description = "PreToolUse/PostToolUse LSP gate for AI coding agents"
+license = "MIT"
+repository = "https://github.com/Enigmancrack/lsp-tools"
+keywords = ["lsp", "ai-agents", "opencode", "claude-code", "hooks"]
+categories = ["development-tools"]
+
+[[bin]]
+name = "lsp-gate"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
