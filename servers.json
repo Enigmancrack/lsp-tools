@@ -392,11 +392,6 @@
     ],
     "extensionToLanguage": {
       ".astro": "astro"
-    },
-    "initializationOptions": {
-      "typescript": {
-        "tsdk": "/home/enigma/.local/share/lsp-tools/node_modules/typescript/lib"
-      }
     }
   },
   "texlab": {
